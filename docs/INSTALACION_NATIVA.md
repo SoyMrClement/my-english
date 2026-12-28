@@ -1,4 +1,4 @@
-# My English v0.4.0 — aplicaciones instalables
+# My English v0.4.1 — aplicaciones instalables
 
 El mismo contenido de la academia A0–B1 y ASIR se distribuye en Android, Windows y web. Android y Windows ejecutan una interfaz local embebida, no una web remota ni un acceso directo. Los audios y recursos se instalan con la aplicación. La app no necesita un servidor de Node.js ni conexión para las actividades incluidas. Los enlaces a recursos externos sí necesitan conexión.
 
@@ -57,7 +57,14 @@ El contenido no es oficial ni garantiza una calificación de B1.
 Si la compilación Windows mediante electron-builder no puede finalizar el instalador por falta de Wine, primero genera `electron-builder --win dir zip --x64` y después usa NSIS con el archivo `desktop/standalone-installer.nsi`. Desde `desktop`:
 
 ```bash
-makensis -DOUTPUT="$(pwd)/dist/My-English-0.4.0-Windows-Setup-x64.exe" -DPAYLOAD="$(pwd)/dist/win-unpacked" standalone-installer.nsi
+makensis -DOUTPUT="$(pwd)/dist/My-English-0.4.1-Windows-Setup-x64.exe" -DPAYLOAD="$(pwd)/dist/win-unpacked" standalone-installer.nsi
 ```
 
 El desinstalador conserva la carpeta de progreso local. Revisa la lista de archivos instalados al cambiar la versión de Electron.
+
+### Actualización v0.4.1 sobre v0.4.0
+
+- Android: instalar el APK firmado v0.4.1 sobre v0.4.0 sin desinstalar. Mismo ID de paquete y mismo certificado; se aumenta versionCode a 41.
+- Windows: cerrar My English, ejecutar el instalador y seleccionar la misma carpeta que contiene `My English.exe` y `My English Data`. El instalador conserva la ruta de registro y no borra los datos. Si usas el ZIP portable, haz una copia de progreso y extrae los archivos encima de la carpeta de la instalación existente sin borrar `My English Data`.
+- Web: la versión del service worker cambia a 0.4.1 y conserva el almacenamiento local de la misma URL.
+- Si se construye desde GitHub Actions, el flujo `release-windows.yml` usa NSIS con el instalador original para conservar su directorio y registro.

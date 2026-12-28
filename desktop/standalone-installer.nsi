@@ -9,10 +9,10 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 Icon "icon.ico"
 UninstallIcon "icon.ico"
-VIProductVersion "0.4.0.0"
+VIProductVersion "0.4.1.0"
 VIAddVersionKey "ProductName" "My English"
 VIAddVersionKey "FileDescription" "Instalador My English"
-VIAddVersionKey "FileVersion" "0.4.0"
+VIAddVersionKey "FileVersion" "0.4.1"
 VIAddVersionKey "CompanyName" "MrClement"
 !define MUI_ABORTWARNING
 !define MUI_ICON "icon.ico"
@@ -44,7 +44,7 @@ Section "My English" SEC_APP
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\MyEnglish" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "DisplayName" "My English"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "DisplayVersion" "0.4.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "DisplayVersion" "0.4.1"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "Publisher" "MrClement"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "DisplayIcon" "$INSTDIR\MyEnglish.ico"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyEnglish" "InstallLocation" "$INSTDIR"

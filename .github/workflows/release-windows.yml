@@ -1,0 +1,49 @@
+name: Build Windows release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Package native app and portable ZIP
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run stage
+          npx electron-builder --win dir zip --x64 --publish never
+      - name: Build installer compatible with v0.4.0
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $nsis = Get-Command makensis.exe -ErrorAction SilentlyContinue
+          if ($nsis) { $makensis = $nsis.Source }
+          else {
+            $makensis = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+            if (!(Test-Path -LiteralPath $makensis)) {
+              choco install nsis --yes --no-progress
+              if ($LASTEXITCODE -ne 0) { throw 'NSIS install failed' }
+            }
+          }
+          if (!(Test-Path -LiteralPath $makensis)) { throw 'NSIS missing' }
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $out = Join-Path (Get-Location) "dist\My-English-$version-Windows-Setup-x64.exe"
+          $payload = Join-Path (Get-Location) 'dist\win-unpacked'
+          & $makensis "/DOUTPUT=$out" "/DPAYLOAD=$payload" standalone-installer.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS build failed' }
+          if (!(Test-Path -LiteralPath $out)) { throw 'Installer missing' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: My-English-Windows-release
+          path: |
+            desktop/dist/*Setup-x64.exe
+            desktop/dist/*Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 7

@@ -20,13 +20,13 @@ for f in index.html styles.css data.js b1-data.js b1-ipa.js b1-app.js teacher.js
 done
 sed 's/<manifest /<manifest package="org.mrclement.myenglish" /' "$ROOT/android/app/src/main/AndroidManifest.xml" > "$BUILD/AndroidManifest.xml"
 "$BT/aapt2" compile --dir "$ROOT/android/app/src/main/res" -o "$BUILD/resources.zip"
-"$BT/aapt2" link -I "$JAR" --manifest "$BUILD/AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 35 --version-code 40 --version-name 0.4.0 --java "$BUILD/gen" -A "$BUILD/assets" -R "$BUILD/resources.zip" -0 mp3 --auto-add-overlay -o "$BUILD/base.apk"
+"$BT/aapt2" link -I "$JAR" --manifest "$BUILD/AndroidManifest.xml" --min-sdk-version 26 --target-sdk-version 35 --version-code 41 --version-name 0.4.1 --java "$BUILD/gen" -A "$BUILD/assets" -R "$BUILD/resources.zip" -0 mp3 --auto-add-overlay -o "$BUILD/base.apk"
 mapfile -t FILES < <(find "$ROOT/android/app/src/main/java" "$BUILD/gen" -name '*.java')
 "$JAVA_HOME/bin/javac" -source 8 -target 8 -bootclasspath "$BT/core-lambda-stubs.jar:$JAR" -d "$BUILD/classes" "${FILES[@]}"
 mapfile -t CLASSES < <(find "$BUILD/classes" -name '*.class')
 "$BT/d8" --lib "$JAR" --min-api 26 --output "$BUILD/dex" "${CLASSES[@]}"
 (cd "$BUILD/dex" && zip -q "$BUILD/base.apk" classes*.dex)
 "$BT/zipalign" -P 16 -f 4 "$BUILD/base.apk" "$BUILD/aligned.apk"
-"$BT/apksigner" sign --ks "$MY_ENGLISH_KEYSTORE" --ks-key-alias "${MY_ENGLISH_KEY_ALIAS:-myenglish}" --ks-pass env:MY_ENGLISH_STORE_PASSWORD --key-pass env:MY_ENGLISH_KEY_PASSWORD --out "$OUT/My-English-0.4.0-Android.apk" "$BUILD/aligned.apk"
-"$BT/apksigner" verify --verbose "$OUT/My-English-0.4.0-Android.apk"
-"$BT/zipalign" -c -P 16 4 "$OUT/My-English-0.4.0-Android.apk"
+"$BT/apksigner" sign --ks "$MY_ENGLISH_KEYSTORE" --ks-key-alias "${MY_ENGLISH_KEY_ALIAS:-myenglish}" --ks-pass env:MY_ENGLISH_STORE_PASSWORD --key-pass env:MY_ENGLISH_KEY_PASSWORD --out "$OUT/My-English-0.4.1-Android.apk" "$BUILD/aligned.apk"
+"$BT/apksigner" verify --verbose "$OUT/My-English-0.4.1-Android.apk"
+"$BT/zipalign" -c -P 16 4 "$OUT/My-English-0.4.1-Android.apk"

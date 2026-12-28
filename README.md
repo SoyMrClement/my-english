@@ -1,6 +1,6 @@
 # My English — Academia A0–B1 y ASIR
 
-**Versión 0.4.0 · 28/12/2026 · Proyecto educativo independiente**
+**Versión 0.4.1 · 28/12/2026 · Proyecto educativo independiente**
 
 My English es el nombre visible de Aprobar Inglés desde la v0.2.1. Se mantiene la carpeta, identificador PWA y clave localStorage anteriores para conservar compatibilidad. Nombre elegido por el creador por coherencia con My Nexus; disponibilidad de marca y dominio no comprobada.
 

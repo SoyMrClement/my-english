@@ -1,6 +1,6 @@
 {
   "name": "my-english",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "My English · academia A0–B1 y ASIR",
   "author": "MrClement",
   "private": true,
@@ -22,7 +22,8 @@
       "icon": "icon.ico",
       "target": ["nsis", "zip"],
       "artifactName": "My-English-${version}-Windows-x64.${ext}",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true,
+      "signExecutable": false
     },
     "nsis": {
       "oneClick": false,

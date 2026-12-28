@@ -139,3 +139,8 @@ body.dark .teacher-hero .teacher-character:before{background:#365343}body.dark .
  .teacher-rule{grid-template-columns:1fr;gap:10px}.teacher-rule .btn{width:100%}.teacher-guide h2{font-size:19px}.teacher-guide .btn{width:100%}.teacher-mini .btn{width:100%}
 }
 @media(max-width:360px){.teacher-hero{grid-template-columns:minmax(0,1fr) 83px;padding:13px 11px}.teacher-intro h2{font-size:20px}.teacher-character,.teacher-character img{height:145px}.teacher-intro>p{font-size:12px}}
+
+/* Identidad visual v0.4.1. El icono no modifica las rutas ni el estado de estudio. */
+.brand .brand-mark{display:block;flex:0 0 43px;width:43px;height:43px;object-fit:cover;border-radius:12px;background:none}
+.mobile-brand img{display:none}
+@media(max-width:680px){.mobile-brand{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap}.mobile-brand img{display:block;width:30px;height:30px;border-radius:8px;flex-shrink:0}}

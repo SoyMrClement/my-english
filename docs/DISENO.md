@@ -41,3 +41,8 @@ Código, contenidos y progreso de la instalación principal no cambian al abrir 
 ## Teacher Ainara (v0.3.0)
 
 Mascota cartoon con pelo largo oscuro, gafas, camiseta rosa, pantalones vaqueros con estrellas y libreta verde. La ilustración surge de la referencia proporcionada por el creador. Aparece completa en el apartado Ayuda, en acceso rápido de Inicio y junto a resultados de retos. Se incluye el PNG, no la fotografía original. El diseño mantiene la paleta marfil/verde/salvia, una navegación móvil de cinco accesos y la separación de tarjetas de retos.
+
+
+## Identidad visual v0.4.1
+
+Icono aprobado por el propietario: libro abierto, bocadillo EN, tonos violeta y coral. Se conserva la paleta y navegación interior. El nuevo símbolo se utiliza en la aplicación, launcher Android, ejecutable e instalador Windows, favicon y manifiesto web.

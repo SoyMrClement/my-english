@@ -1,3 +1,14 @@
+# Actualización visual — v0.4.1
+
+- PASS: 25 pruebas automatizadas.
+- PASS: Chromium real headless, pruebas de navegación, ejercicios, persistencia, audio, funcionamiento offline y diseños móviles de 320/390/430 px; icono interno visible en 1366/390/320 px.
+- PASS: APK firmado y alineado, Android package org.mrclement.myenglish, versionCode 41. Coincide la huella SHA-256 del certificado con v0.4.0.
+- PASS: ZIP Windows portable empaquetado con el nuevo recurso de icono PE, versión 0.4.1 y los nuevos recursos web, íntegro en prueba ZIP.
+- Mantiene las claves localStorage, identificador Electron, protocolo local, ruta My English Data y registro NSIS original.
+- Pendiente: ejecutar sobre una instalación existente física de Android y Windows; el instalador EXE se genera con el workflow manual de GitHub Actions y debe verificarse allí. No se modifican los ficheros de progreso.
+
+---
+
 # Actualización multiplataforma — v0.4.0
 
 - PASS: 25 pruebas automatizadas (contenido, navegación, almacenamiento y protocolo local seguro de Windows).

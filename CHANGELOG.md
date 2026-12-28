@@ -1,3 +1,12 @@
+# v0.4.1 · Nueva identidad visual
+
+- Nuevo icono de My English: libro abierto, burbuja EN y fondo morado.
+- Icono de Android, Windows y PWA, favicon y encabezados de la app actualizados.
+- Conservación del identificador, firma APK, almacenamiento local y contenido de estudio.
+- No es necesario borrar la aplicación anterior. Haz una copia de progreso antes de actualizar.
+
+---
+
 # v0.4.0 · Aplicaciones instalables
 
 - APK Android 8+, con WebView local, audio offline, permiso de micrófono y selector de importación/exportación.
