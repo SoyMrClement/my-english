@@ -1,0 +1,40 @@
+{
+  "name": "my-english",
+  "version": "0.4.0",
+  "description": "My English · academia A0–B1 y ASIR",
+  "author": "MrClement",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "stage": "node stage.mjs",
+    "dist": "npm run stage && electron-builder --win nsis zip --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.mrclement.myenglish",
+    "productName": "My English",
+    "directories": { "app": "stage", "output": "dist" },
+    "asar": false,
+    "win": {
+      "icon": "icon.ico",
+      "target": ["nsis", "zip"],
+      "artifactName": "My-English-${version}-Windows-x64.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "include": "installer.nsh",
+      "artifactName": "My-English-${version}-Windows-Setup-x64.${ext}"
+    }
+  }
+}

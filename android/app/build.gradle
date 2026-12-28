@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.mrclement.myenglish'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.mrclement.myenglish'
+        minSdk 26
+        targetSdk 35
+        versionCode 40
+        versionName '0.4.0'
+    }
+
+    signingConfigs {
+        if (System.getenv('MY_ENGLISH_KEYSTORE')) {
+            release {
+                storeFile file(System.getenv('MY_ENGLISH_KEYSTORE'))
+                storePassword System.getenv('MY_ENGLISH_STORE_PASSWORD')
+                keyAlias System.getenv('MY_ENGLISH_KEY_ALIAS') ?: 'myenglish'
+                keyPassword System.getenv('MY_ENGLISH_KEY_PASSWORD') ?: System.getenv('MY_ENGLISH_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('MY_ENGLISH_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    sourceSets {
+        main { assets.srcDirs += [layout.buildDirectory.dir('generated/webAssets').get().asFile] }
+    }
+    androidResources {
+        noCompress += ['mp3']
+    }
+}
+
+def webRoot = rootProject.projectDir.parentFile
+tasks.register('copyWebAssets', Sync) {
+    from(webRoot) {
+        include 'index.html', 'styles.css', 'data.js', 'b1-data.js', 'b1-ipa.js',
+                'b1-app.js', 'teacher.js', 'app.js', 'native-download.js', 'manifest.webmanifest', 'assets/**'
+    }
+    into layout.buildDirectory.dir('generated/webAssets')
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('copyWebAssets') }

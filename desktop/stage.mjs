@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const here=path.dirname(fileURLToPath(import.meta.url)),root=path.dirname(here),dest=path.join(here,'stage');
+const web=path.join(dest,'web');
+await fs.rm(dest,{recursive:true,force:true});await fs.mkdir(web,{recursive:true});
+for(const f of ['index.html','styles.css','data.js','b1-data.js','b1-ipa.js','b1-app.js','teacher.js','app.js','native-download.js','manifest.webmanifest','assets'])await fs.cp(path.join(root,f),path.join(web,f),{recursive:true});
+await fs.copyFile(path.join(here,'main.cjs'),path.join(dest,'main.cjs'));
+const pkg=JSON.parse(await fs.readFile(path.join(here,'package.json'),'utf8'));
+await fs.writeFile(path.join(dest,'package.json'),JSON.stringify({name:pkg.name,version:pkg.version,description:pkg.description,author:pkg.author,main:'main.cjs',private:true},null,2));
+console.log('Packaged web content and native launcher in '+dest);
